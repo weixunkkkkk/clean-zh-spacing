@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文空格与标点清理"
+  short_description: "清理全半角空白与中英文标点间距，保留英文词组必要空格"
+  default_prompt: "Use $clean-zh-spacing to normalize full-width and half-width spaces and punctuation spacing in this Chinese copy."
