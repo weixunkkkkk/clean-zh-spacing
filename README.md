@@ -1,27 +1,29 @@
 # clean-zh-spacing
 
-A small Codex skill for normalizing spaces and punctuation in Chinese and mixed-language copy.
+简体中文 | [English](./README_EN.md)
 
-## What it does
+一个用于规范中文和中英混排文案中空格与标点的轻量 Codex Skill。
 
-- Recognizes ASCII, full-width, non-breaking, and common Unicode horizontal spaces.
-- Removes unwanted spaces around Chinese text and full-width punctuation.
-- Preserves one required ASCII space inside English phrases.
-- Conservatively adds a missing space after half-width English punctuation.
-- Preserves compact forms such as decimals, times, URLs, version numbers, and math expressions.
+## 功能
 
-## Install
+- 识别半角空格、全角空格、不间断空格和常见 Unicode 横向空白。
+- 删除中文与全角标点周围不需要的空格。
+- 保留英文词组内部必要的一个半角空格。
+- 在明确的英文语境中，为半角英文标点补充缺失的空格。
+- 保护小数、时间、网址、版本号和数学表达式等紧凑格式。
 
-Copy the `clean-zh-spacing` folder into your Codex skills directory:
+## 安装
+
+将 `clean-zh-spacing` 文件夹复制到 Codex Skills 目录：
 
 ```bash
 mkdir -p ~/.codex/skills
 cp -R clean-zh-spacing ~/.codex/skills/
 ```
 
-Restart Codex or open a new task, then invoke `$clean-zh-spacing` or ask Codex to normalize Chinese spacing.
+重启 Codex 或新建一个任务，然后调用 `$clean-zh-spacing`，也可以直接让 Codex 清理中文文案中的空格。
 
-## Script usage
+## 脚本用法
 
 ```bash
 python3 clean-zh-spacing/scripts/clean_zh_spacing.py input.txt
@@ -29,13 +31,15 @@ python3 clean-zh-spacing/scripts/clean_zh_spacing.py --no-fill input.txt
 python3 clean-zh-spacing/scripts/clean_zh_spacing.py --in-place input.txt
 ```
 
-Without a file argument, the script reads from standard input. Without `--in-place`, it writes the result to standard output.
+不传入文件时，脚本会从标准输入读取文本。未使用 `--in-place` 时，结果会输出到标准输出，不修改原文件。
 
-## Example
+## 示例
 
 ```text
-Input:  中文　AI 文案　，Product　　Name works;Hello,world!
-Output: 中文AI文案，Product Name works; Hello, world!
+输入：中文　AI 文案　，Product　　Name works;Hello,world!
+输出：中文AI文案，Product Name works; Hello, world!
 ```
 
-The repository contains only generic examples and executable rules. It does not include local paths, personal data, private reference material, or generated caches.
+## 隐私
+
+本仓库仅包含通用示例和可执行规则，不包含本机路径、个人数据、私人参考资料或生成的缓存文件。
